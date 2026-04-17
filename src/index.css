@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Rajdhani", sans-serif;
+  --font-mono: "Rajdhani", monospace;
+
+  --color-background: #0b1121;
+  --color-surface: #162032;
+  --color-primary: #0ea5e9;
+  --color-regulated: #00B5AD;
+  --color-active: #F5A623;
+  --color-overwhelmed: #E67E22;
+  --color-shutdown: #6C5CE7;
+  --color-learning: #A0C4FF;
+
+  --animate-spin-slow: spin 10s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-in-up: fade-in-up 0.8s ease-out forwards;
+
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-background text-slate-200 overflow-hidden;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
